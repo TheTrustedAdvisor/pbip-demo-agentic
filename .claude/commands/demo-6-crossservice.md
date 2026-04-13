@@ -1,0 +1,1 @@
+Erstelle einen Post im Teams-Kanal "Global Azure Demo" mit einer Zusammenfassung von allem was wir in dieser Session gemacht haben: die Azure-Ressourcen die wir erstellt haben, das Fabric Lakehouse mit Medallion-Architektur, und die SharePoint-Daten die wir gelesen haben. Formatiere es als professionelle Zusammenfassung.

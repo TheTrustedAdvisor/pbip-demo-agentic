@@ -1,0 +1,1 @@
+Erstelle im Workspace "GlobalAzureDemo" ein neues Lakehouse namens "lh_demo" mit einer Medallion-Architektur: Bronze, Silver und Gold Ordner. Erklaere dabei kurz was Medallion bedeutet und warum wir diese Struktur verwenden.
