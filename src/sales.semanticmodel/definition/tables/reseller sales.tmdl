@@ -15,18 +15,6 @@ table 'reseller sales'
 		summarizeBy: sum
 		sourceColumn: 'sales amount'
 
-	/// Gesamtumsatz aus Resellerkanal im aktuellen Filterkontext
-	measure 'sales amount' = SUM('reseller sales'[sales amount])
-		formatString: #,##0.00
-
-	/// Vorjahresumsatz (gleicher Zeitraum) Resellerkanal
-	measure 'sales amount (ly)' = CALCULATE([sales amount], SAMEPERIODLASTYEAR('Calendar'[Date]))
-		formatString: #,##0.00
-
-	/// YTD-Umsatz Resellerkanal
-	measure 'sales amount (ytd)' = TOTALYTD([sales amount], 'Calendar'[Date])
-		formatString: #,##0.00
-
 	partition reseller_sales-0 = m
 		mode: import
 		source = ```
@@ -34,7 +22,7 @@ let
     Source = Sql.Database(#"Parameter_Server", #"Parameter_Database"),
     F = Source{[Schema="dbo",Item="FactResellerSales"]}[Data],
     S = Table.SelectColumns(F, {"ProductKey", "OrderDateKey", "SalesAmount"}),
-    A = Table.AddColumn(S, "order date", each 
+    A = Table.AddColumn(S, "order date", each
         let
             k = Text.PadStart(Text.From([OrderDateKey]), 8, "0"),
             y = Text.Start(k, 4),
